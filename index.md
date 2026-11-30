@@ -4,7 +4,7 @@ title: Wickra Time Machine — scrub the market like a video
 titleTemplate: false
 
 hero:
-  name: "Wickra Time Machine"
+  name: "Wickra Time Machine "
   text: "Rewind the market to any moment."
   tagline: "Scrub the whole crypto market like a video — every symbol, full orderbook, trades and funding, rewound to any moment and reconstructed in O(1) via deterministic re-fold. Byte-identical across ten languages."
   image:
