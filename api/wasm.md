@@ -20,7 +20,7 @@ console.log(snapshot)
 ```
 
 Seeking to a given timestamp yields a snapshot byte-identical to the native build.
-See the [live demo](/demo) for the Wickra core running in your browser.
+See the [live demo](https://live.wickra.org) for the Wickra core running in your browser.
 
 ## More
 

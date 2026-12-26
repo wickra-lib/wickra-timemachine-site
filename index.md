@@ -38,7 +38,7 @@ features:
     details: "A TimelineSpec can name any of the 495 indicators the backtest registry resolves, so a seek returns not just the raw book and tape but the indicator values as they stood at that instant."
   - icon: 🌐
     title: Ten languages, one timeline
-    details: "The core is a JSON-over-C-ABI data API (TimeMachine::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language scrubs the same market."
+    details: "load a recording once, then seek to one moment or play a range of them. The JSON commands go to TimeMachine::command_json from whichever of the ten languages you write in."
   - icon: 🧪
     title: Deterministic, proven
     details: Seeking to a given timestamp produces the byte-identical snapshot in every binding, pinned by a golden corpus replayed through each binding in CI — the exact cross-language golden invariant.
@@ -134,5 +134,5 @@ replay engine over the 495 indicators its registry resolves from
 [`wickra-core`](https://github.com/wickra-lib/wickra) — the same numbers a live
 chart would show.
 
-> Wickra Time Machine is a software library, not a trading system, and comes with
-> no warranty — use at your own risk.
+> It rewinds what was recorded and cannot run ahead of it.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

@@ -3,13 +3,7 @@ title: Benchmarks
 description: "The headline figure is snapshots per second — the rate at which the Time Machine re-folds a recorded multi-symbol universe to reconstruct the full microstructure state at a…"
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Time Machine. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Time Machine benchmarks
 
 The headline figure is **snapshots per second** — the rate at which the Time
 Machine re-folds a recorded multi-symbol universe to reconstruct the full
@@ -54,5 +48,3 @@ prefix between steps (`play_10sym_1000ev_step100`: 11 full-universe snapshots in
   head-of-universe figures above.
 - Re-bless these figures when `wickra-exchange` / `wickra-backtest` are bumped,
   since engine changes move the per-event fold cost.
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-timemachine/blob/main/BENCHMARKS.md), measured with the commands it names.
