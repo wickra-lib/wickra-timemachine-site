@@ -4,13 +4,12 @@ The WebAssembly build runs the same Rust core in the browser or any WASM runtime
 Construct a `TimeMachine`, `load` records, then `seek` — over `command(json) -> json`.
 
 ```bash
-npm install wickra-timemachine-wasm
+npm install wickra-timemachine-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```javascript
-import init, { TimeMachine } from 'wickra-timemachine-wasm'
-
-await init() // fetches and instantiates the .wasm module
+import { TimeMachine } from 'wickra-timemachine-wasm'
 
 const tm = new TimeMachine('{}')
 const records = '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"100","quantity":"1"}}'
