@@ -12,7 +12,7 @@ npm install wickra-timemachine-wasm    # a build for bundlers, ready on import
 import { TimeMachine } from 'wickra-timemachine-wasm'
 
 const tm = new TimeMachine('{}')
-const records = '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"100","quantity":"1"}}'
+const records = '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"100","quantity":"1","aggressor":"Buy","timestamp":10}}'
 tm.command(JSON.stringify({ cmd: 'load', data: records }))
 const snapshot = JSON.parse(tm.command(JSON.stringify({ cmd: 'seek', ts: 10 })))
 console.log(snapshot)

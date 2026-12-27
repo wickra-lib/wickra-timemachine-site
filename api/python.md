@@ -1,6 +1,6 @@
 # Python
 
-The Python package wraps the Rust core over the C ABI. Construct a `TimeMachine`,
+The Python package is a native extension over the Rust core. Construct a `TimeMachine`,
 `load` recorded records, then `seek` — all over `command(json) -> json`.
 
 ```bash
@@ -14,8 +14,8 @@ from wickra_timemachine import TimeMachine
 tm = TimeMachine("{}")
 
 records = "\n".join([
-    '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"100","quantity":"1"}}',
-    '{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"110","quantity":"2"}}',
+    '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"100","quantity":"1","aggressor":"Buy","timestamp":10}}',
+    '{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"110","quantity":"2","aggressor":"Sell","timestamp":20}}',
 ])
 tm.command(json.dumps({"cmd": "load", "data": records}))
 

@@ -48,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-timemachine' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-timemachine' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-timemachine' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-timemachine-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-timemachine-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-timemachine/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.TimeMachine' },
@@ -64,8 +64,8 @@ tm = TimeMachine("{}")
 
 # Load recorded market records (JSONL), then seek to a timestamp.
 records = "\\n".join([
-    '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"100","quantity":"1"}}',
-    '{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"110","quantity":"2"}}',
+    '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"100","quantity":"1","aggressor":"Buy","timestamp":10}}',
+    '{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"110","quantity":"2","aggressor":"Sell","timestamp":20}}',
 ])
 tm.command(json.dumps({"cmd": "load", "data": records}))
 
@@ -77,19 +77,19 @@ const nodeCode = `import { TimeMachine } from 'wickra-timemachine'
 const tm = new TimeMachine('{}')
 
 const records = [
-  '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"100","quantity":"1"}}',
-  '{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"110","quantity":"2"}}',
+  '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"100","quantity":"1","aggressor":"Buy","timestamp":10}}',
+  '{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"110","quantity":"2","aggressor":"Sell","timestamp":20}}',
 ].join('\\n')
 tm.command(JSON.stringify({ cmd: 'load', data: records }))
 
 const snapshot = JSON.parse(tm.command(JSON.stringify({ cmd: 'seek', ts: 20 })))
 console.log(snapshot) // reconstructed at ts=20`
 
-const cliCode = `# Load a recorded universe (JSONL) and seek to a timestamp:
-wickra-timemachine --data ./records.jsonl --seek 1700000000
+const cliCode = `# Load a recorded universe (a directory with events.jsonl) and seek to a timestamp:
+wickra-timemachine --dataset ./recording --seek 1700000000
 
-# Play a window forward, snapshot per step:
-wickra-timemachine --data ./records.jsonl --play 1700000000..1700003600 --step 60`
+# Play a window forward, a snapshot every 60 units of time:
+wickra-timemachine --dataset ./recording --play 1700000000 1700003600 60`
 
 const snippetTabs = [
   { label: 'Python', lang: 'python',     code: pyCode },

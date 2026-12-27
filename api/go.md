@@ -11,6 +11,7 @@ go get github.com/wickra-lib/wickra-timemachine-go
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 
 	wickra "github.com/wickra-lib/wickra-timemachine-go"
@@ -23,8 +24,10 @@ func main() {
 	}
 	defer tm.Close()
 
-	records := `{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"100","quantity":"1"}}`
-	if _, err := tm.Command(`{"cmd":"load","data":"` + records + `"}`); err != nil {
+	records := `{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade",` +
+		`"symbol":{"base":"BTC","quote":"USDT"},"price":"100","quantity":"1","aggressor":"Buy","timestamp":10}}`
+	data, _ := json.Marshal(records) // "data" is a string of JSON lines
+	if _, err := tm.Command(`{"cmd":"load","data":` + string(data) + `}`); err != nil {
 		panic(err)
 	}
 	snapshot, err := tm.Command(`{"cmd":"seek","ts":10}`)
