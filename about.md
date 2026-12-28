@@ -29,12 +29,14 @@ same timeline scrubs identically anywhere.
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved, free
-for any use including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-timemachine).
+The re-fold engine and the CLI that seeks a recorded universe are in
+[wickra-lib/wickra-timemachine](https://github.com/wickra-lib/wickra-timemachine).
+License:
+[MIT](https://github.com/wickra-lib/wickra-timemachine/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-timemachine/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Time Machine is a software library, **not** a trading system, and is
-provided **as-is with no warranty**. It reconstructs historical state from recorded
-data; it does not give financial advice. Use it at your own risk.
+A seek is only as complete as the recording: a gap in the feed is a gap in the
+reconstructed book.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

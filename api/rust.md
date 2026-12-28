@@ -5,14 +5,14 @@ The native crate. Parse recorded records and reconstruct a snapshot with
 every other binding uses.
 
 ```bash
-cargo add wickra-timemachine
+cargo add wickra-timemachine-core
 ```
 
 ```rust
-use timemachine_core::{parse_records_jsonl, seek_snapshot};
+use wickra_timemachine_core::{parse_records_jsonl, seek_snapshot, TimelineSpec};
 
 let records = parse_records_jsonl(DATA).expect("valid records");
-let snapshot = seek_snapshot(&records, 1_700_003_600).expect("seek");
+let snapshot = seek_snapshot(&records, &TimelineSpec::default(), 1_700_003_600).expect("seek");
 
 println!("{:?}", snapshot);
 ```

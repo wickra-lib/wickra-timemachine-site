@@ -4,12 +4,14 @@ title: Wickra Time Machine — scrub the market like a video
 titleTemplate: false
 
 hero:
-  name: "Wickra Time Machine"
+  name: "Wickra Time Machine "
   text: "Rewind the market to any moment."
   tagline: "Scrub the whole crypto market like a video — every symbol, full orderbook, trades and funding, rewound to any moment and reconstructed in O(1) via deterministic re-fold. Byte-identical across ten languages."
   image:
     src: /wickra-mark.svg
     alt: Wickra Time Machine
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -36,7 +38,7 @@ features:
     details: "A TimelineSpec can name any of the 495 indicators the backtest registry resolves, so a seek returns not just the raw book and tape but the indicator values as they stood at that instant."
   - icon: 🌐
     title: Ten languages, one timeline
-    details: "The core is a JSON-over-C-ABI data API (TimeMachine::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language scrubs the same market."
+    details: "load a recording once, then seek to one moment or play a range of them. The JSON commands go to TimeMachine::command_json from whichever of the ten languages you write in."
   - icon: 🧪
     title: Deterministic, proven
     details: Seeking to a given timestamp produces the byte-identical snapshot in every binding, pinned by a golden corpus replayed through each binding in CI — the exact cross-language golden invariant.
@@ -46,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-timemachine' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-timemachine' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-timemachine' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-timemachine-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-timemachine-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-timemachine/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.TimeMachine' },
@@ -62,8 +64,8 @@ tm = TimeMachine("{}")
 
 # Load recorded market records (JSONL), then seek to a timestamp.
 records = "\\n".join([
-    '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"100","quantity":"1"}}',
-    '{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"110","quantity":"2"}}',
+    '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"100","quantity":"1","aggressor":"Buy","timestamp":10}}',
+    '{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"110","quantity":"2","aggressor":"Sell","timestamp":20}}',
 ])
 tm.command(json.dumps({"cmd": "load", "data": records}))
 
@@ -75,19 +77,19 @@ const nodeCode = `import { TimeMachine } from 'wickra-timemachine'
 const tm = new TimeMachine('{}')
 
 const records = [
-  '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"100","quantity":"1"}}',
-  '{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","price":"110","quantity":"2"}}',
+  '{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"100","quantity":"1","aggressor":"Buy","timestamp":10}}',
+  '{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"110","quantity":"2","aggressor":"Sell","timestamp":20}}',
 ].join('\\n')
 tm.command(JSON.stringify({ cmd: 'load', data: records }))
 
 const snapshot = JSON.parse(tm.command(JSON.stringify({ cmd: 'seek', ts: 20 })))
 console.log(snapshot) // reconstructed at ts=20`
 
-const cliCode = `# Load a recorded universe (JSONL) and seek to a timestamp:
-wickra-timemachine --data ./records.jsonl --seek 1700000000
+const cliCode = `# Load a recorded universe (a directory with events.jsonl) and seek to a timestamp:
+wickra-timemachine --dataset ./recording --seek 1700000000
 
-# Play a window forward, snapshot per step:
-wickra-timemachine --data ./records.jsonl --play 1700000000..1700003600 --step 60`
+# Play a window forward, a snapshot every 60 units of time:
+wickra-timemachine --dataset ./recording --play 1700000000 1700003600 60`
 
 const snippetTabs = [
   { label: 'Python', lang: 'python',     code: pyCode },
@@ -132,5 +134,5 @@ replay engine over the 495 indicators its registry resolves from
 [`wickra-core`](https://github.com/wickra-lib/wickra) — the same numbers a live
 chart would show.
 
-> Wickra Time Machine is a software library, not a trading system, and comes with
-> no warranty — use at your own risk.
+> It rewinds what was recorded and cannot run ahead of it.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

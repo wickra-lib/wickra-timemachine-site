@@ -8,11 +8,18 @@ dotnet add package Wickra.TimeMachine
 ```
 
 ```csharp
+using System.Text.Json;
 using Wickra.TimeMachine;
 
+// One JSON record a line; "data" takes the lines as a string.
+var records = """
+{"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"100","quantity":"1","aggressor":"Buy","timestamp":10}}
+{"ts":20,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade","symbol":{"base":"BTC","quote":"USDT"},"price":"110","quantity":"2","aggressor":"Sell","timestamp":20}}
+""";
+
 using var tm = new TimeMachine("{}");
-tm.Command("{\"cmd\":\"load\",\"data\":\"<jsonl records>\"}");
-var snapshot = tm.Command("{\"cmd\":\"seek\",\"ts\":20}");
+tm.Command(JsonSerializer.Serialize(new { cmd = "load", data = records }));
+var snapshot = tm.Command("""{"cmd":"seek","ts":20}""");
 Console.WriteLine(snapshot);
 ```
 

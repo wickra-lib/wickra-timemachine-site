@@ -1,6 +1,7 @@
 # Java
 
-The Java binding links the C ABI via a small JNI shim. Construct a `TimeMachine`
+The Java binding calls the C ABI through the Foreign Function & Memory API, so it
+needs JDK 22 or later. Construct a `TimeMachine`
 and drive it with `command(json) -> json`.
 
 ```xml
@@ -15,9 +16,15 @@ and drive it with `command(json) -> json`.
 ```java
 import org.wickra.timemachine.TimeMachine;
 
+String record = """
+    {"ts":10,"symbol":"BTC-USDT","feed":{"kind":"market","type":"trade",\
+    "symbol":{"base":"BTC","quote":"USDT"},"price":"100","quantity":"1",\
+    "aggressor":"Buy","timestamp":10}}""";
+
 try (TimeMachine tm = new TimeMachine("{}")) {
-    tm.command("{\"cmd\":\"load\",\"data\":\"<jsonl records>\"}");
-    String snapshot = tm.command("{\"cmd\":\"seek\",\"ts\":20}");
+    // "data" is a string of JSON lines, so the quotes of the records are escaped.
+    tm.command("{\"cmd\":\"load\",\"data\":\"" + record.replace("\"", "\\\"") + "\"}");
+    String snapshot = tm.command("{\"cmd\":\"seek\",\"ts\":10}");
     System.out.println(snapshot);
 }
 ```
